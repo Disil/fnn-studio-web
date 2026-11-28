@@ -180,7 +180,7 @@ test('authenticates users by username or email', function (string $identifier) {
         'identifier' => $identifier,
         'password' => 'secret-password',
     ])
-        ->assertRedirect(route('home'));
+        ->assertRedirect(route('dashboard'));
 
     $this->assertAuthenticatedAs($user);
 })->with([
@@ -400,4 +400,32 @@ test('limits staff payment access to projects in their unit', function () {
         ->and(Gate::forUser($staff)->allows('createForProject', [Payment::class, $ownProject]))->toBeTrue()
         ->and(Gate::forUser($staff)->allows('createForProject', [Payment::class, $otherProject]))->toBeFalse()
         ->and(Payment::query()->visibleTo($staff)->pluck('id')->all())->toBe([$ownPayment->getKey()]);
+});
+
+test('limits catalog and user management to owners while staff can manage clients', function () {
+    $owner = User::factory()->create(['role' => 'owner']);
+    $staff = User::factory()->create([
+        'role' => 'staff',
+        'unit_id' => UnitBisnis::query()->create(['nama_unit' => 'Studio'])->getKey(),
+    ]);
+    $freelancer = User::factory()->create(['role' => 'freelancer']);
+    $client = User::factory()->create(['role' => 'klien']);
+
+    $ownerGate = Gate::forUser($owner);
+    $staffGate = Gate::forUser($staff);
+    $freelancerGate = Gate::forUser($freelancer);
+    $clientGate = Gate::forUser($client);
+
+    expect($ownerGate->allows('viewAny', UnitBisnis::class))->toBeTrue()
+        ->and($ownerGate->allows('viewAny', JenisLayanan::class))->toBeTrue()
+        ->and($ownerGate->allows('viewAny', Paket::class))->toBeTrue()
+        ->and($ownerGate->allows('viewAny', User::class))->toBeTrue()
+        ->and($staffGate->allows('viewAny', Klien::class))->toBeTrue()
+        ->and($staffGate->allows('viewAny', Contact::class))->toBeTrue()
+        ->and($staffGate->allows('viewAny', UnitBisnis::class))->toBeFalse()
+        ->and($staffGate->allows('viewAny', JenisLayanan::class))->toBeFalse()
+        ->and($staffGate->allows('viewAny', Paket::class))->toBeFalse()
+        ->and($staffGate->allows('viewAny', User::class))->toBeFalse()
+        ->and($freelancerGate->allows('viewAny', Klien::class))->toBeFalse()
+        ->and($clientGate->allows('viewAny', Klien::class))->toBeFalse();
 });
