@@ -32,7 +32,6 @@ class UserFactory extends Factory
             'role' => 'staff',
             'unit_id' => null,
             'contact_id' => null,
-            'tipe_kontrak' => 'internal',
             'keahlian' => null,
         ];
     }

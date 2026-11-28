@@ -9,36 +9,26 @@ use App\Models\Payment;
 use App\Models\Project;
 use App\Models\UnitBisnis;
 use App\Models\User;
+use Database\Seeders\DatabaseSeeder;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
 beforeEach(function (): void {
-    Schema::create('user', function (Blueprint $table): void {
-        $table->id();
-        $table->string('username')->unique();
-        $table->string('email')->unique();
-        $table->string('password');
-        $table->string('role');
-        $table->unsignedBigInteger('unit_id')->nullable();
-        $table->unsignedBigInteger('contact_id')->nullable();
-        $table->string('tipe_kontrak')->nullable();
-        $table->string('keahlian')->nullable();
-        $table->rememberToken();
-        $table->timestamps();
-    });
-
     Schema::create('unit_bisnis', function (Blueprint $table): void {
         $table->id();
         $table->string('nama_unit');
+        $table->string('lokasi')->nullable();
         $table->timestamps();
     });
 
     Schema::create('klien', function (Blueprint $table): void {
         $table->id();
         $table->string('nama_perusahaan');
+        $table->string('alamat')->nullable();
         $table->timestamps();
     });
 
@@ -46,6 +36,9 @@ beforeEach(function (): void {
         $table->id();
         $table->unsignedBigInteger('klien_id')->nullable();
         $table->string('nama');
+        $table->string('jabatan')->nullable();
+        $table->string('nomor_telepon', 20)->nullable();
+        $table->string('email', 150)->nullable()->unique();
         $table->timestamps();
     });
 
@@ -64,6 +57,7 @@ beforeEach(function (): void {
         $table->string('satuan');
         $table->string('tipe');
         $table->boolean('is_active')->default(true);
+        $table->text('deskripsi')->nullable();
         $table->timestamps();
     });
 
@@ -214,21 +208,36 @@ test('logs authenticated users out and invalidates their session', function () {
     $this->assertGuest();
 });
 
-test('role middleware accepts any listed role and distinguishes freelancers from staff', function () {
+test('role middleware accepts any listed role and rejects unlisted roles', function () {
     Route::middleware(['auth', 'role:owner,staff'])
         ->get('/__test/staff-only', fn () => response()->noContent());
 
-    $staff = User::factory()->create(['role' => 'staff', 'tipe_kontrak' => 'internal']);
+    $staff = User::factory()->create(['role' => 'staff']);
     $this->actingAs($staff)->get('/__test/staff-only')->assertNoContent();
 
     $freelancer = User::factory()->create(['role' => 'freelancer']);
     $this->actingAs($freelancer)->get('/__test/staff-only')->assertForbidden();
+});
 
-    $legacyFreelancer = User::factory()->create([
-        'role' => 'staff',
-        'tipe_kontrak' => 'freelance',
-    ]);
-    $this->actingAs($legacyFreelancer)->get('/__test/staff-only')->assertForbidden();
+test('seeds one reusable login account for each supported role', function () {
+    config(['app.seeder_user_password' => 'demo-seeder-password']);
+
+    $seeder = new DatabaseSeeder;
+    $seeder->run();
+    $seeder->run();
+
+    $client = User::query()->where('role', 'klien')->firstOrFail();
+
+    expect(User::query()->count())->toBe(4)
+        ->and(User::query()->orderBy('role')->pluck('role')->all())->toBe([
+            'freelancer',
+            'klien',
+            'owner',
+            'staff',
+        ])
+        ->and($client->username)->toBe('klien1')
+        ->and($client->contact_id)->not->toBeNull()
+        ->and(Hash::check('demo-seeder-password', $client->password))->toBeTrue();
 });
 
 test('limits staff to projects with service items entirely in their unit', function () {

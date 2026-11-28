@@ -2,7 +2,9 @@
 
 namespace Database\Seeders;
 
+use App\Models\Contact;
 use App\Models\JenisLayanan;
+use App\Models\Klien;
 use App\Models\Paket;
 use App\Models\UnitBisnis;
 use App\Models\User;
@@ -28,7 +30,12 @@ class DatabaseSeeder extends Seeder
             throw new RuntimeException('Set SEEDER_USER_PASSWORD before running the database seeder.');
         }
 
-        if (Schema::hasTable('user')) {
+        if (
+            Schema::hasTable('users')
+            && Schema::hasColumn('users', 'username')
+            && Schema::hasColumn('users', 'password')
+            && Schema::hasColumn('users', 'role')
+        ) {
             DB::transaction(function () use ($password): void {
                 $this->seedSchemaSql($password);
             });
@@ -73,7 +80,6 @@ class DatabaseSeeder extends Seeder
                 'role' => 'owner',
                 'unit_id' => null,
                 'contact_id' => null,
-                'tipe_kontrak' => null,
                 'keahlian' => null,
             ],
         );
@@ -86,7 +92,6 @@ class DatabaseSeeder extends Seeder
                 'role' => 'staff',
                 'unit_id' => $studio->getKey(),
                 'contact_id' => null,
-                'tipe_kontrak' => 'internal',
                 'keahlian' => null,
             ],
         );
@@ -99,7 +104,31 @@ class DatabaseSeeder extends Seeder
                 'role' => 'freelancer',
                 'unit_id' => $innovation->getKey(),
                 'contact_id' => null,
-                'tipe_kontrak' => 'freelance',
+                'keahlian' => 'Videografi dan editing',
+            ],
+        );
+
+        $client = Klien::query()->updateOrCreate(
+            ['nama_perusahaan' => 'FNN Studio Demo Client'],
+            ['alamat' => 'Ciracas, Jakarta Timur'],
+        );
+        $clientContact = Contact::query()->updateOrCreate(
+            ['email' => 'klien@gmail.com'],
+            [
+                'klien_id' => $client->getKey(),
+                'nama' => 'Kontak Klien Demo',
+                'jabatan' => 'PIC',
+            ],
+        );
+
+        User::query()->updateOrCreate(
+            ['email' => 'klien@gmail.com'],
+            [
+                'username' => 'klien1',
+                'password' => $password,
+                'role' => 'klien',
+                'unit_id' => null,
+                'contact_id' => $clientContact->getKey(),
                 'keahlian' => null,
             ],
         );

@@ -73,7 +73,7 @@ class Project extends Model
         if ($user->hasRole('freelancer')) {
             return $query->whereHas(
                 'crew',
-                fn (Builder $crew): Builder => $crew->where('user.id', $user->getKey()),
+                fn (Builder $crew): Builder => $crew->where('users.id', $user->getKey()),
             );
         }
 

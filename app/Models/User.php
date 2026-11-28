@@ -20,7 +20,6 @@ use Illuminate\Support\Str;
  * @property string $role
  * @property int|null $unit_id
  * @property int|null $contact_id
- * @property string|null $tipe_kontrak
  * @property string|null $remember_token
  */
 #[Hidden(['password', 'remember_token'])]
@@ -29,7 +28,7 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
-    protected $table = 'user';
+    protected $table = 'users';
 
     protected $fillable = [
         'username',
@@ -38,7 +37,6 @@ class User extends Authenticatable
         'role',
         'unit_id',
         'contact_id',
-        'tipe_kontrak',
         'keahlian',
     ];
 
@@ -104,15 +102,6 @@ class User extends Authenticatable
 
     public function hasRole(string $role): bool
     {
-        if ($role === 'freelancer') {
-            return $this->role === 'freelancer'
-                || ($this->role === 'staff' && $this->tipe_kontrak === 'freelance');
-        }
-
-        if ($role === 'staff') {
-            return $this->role === 'staff' && $this->tipe_kontrak !== 'freelance';
-        }
-
         return $this->role === $role;
     }
 

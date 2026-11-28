@@ -2,14 +2,7 @@
 -- FNN STUDIO DBMS SCHEMA (16 Tabel)
 -- =========================================================================
 
--- 1. Buat database dan schema
-CREATE DATABASE fnn
-    WITH
-    OWNER = postgres
-    ENCODING = 'UTF8'
-    LC_COLLATE = 'en_US.UTF-8'
-    LC_CTYPE = 'en_US.UTF-8';
-
+-- Jalankan skrip ini dengan koneksi yang sudah memilih database fnn.
 CREATE SCHEMA IF NOT EXISTS fnn;
 SET search_path TO fnn, public;
 
@@ -69,8 +62,8 @@ CREATE TABLE contact (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Peleburan tabel user + staf + kru menjadi satu tabel user
-CREATE TABLE user (
+-- PostgreSQL reserves USER, so the shared account table uses the plural name.
+CREATE TABLE users (
     id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     username VARCHAR(50) NOT NULL UNIQUE,
     email VARCHAR(100) NOT NULL UNIQUE,
@@ -79,7 +72,6 @@ CREATE TABLE user (
     unit_id INT REFERENCES unit_bisnis(id) ON DELETE SET NULL,
     contact_id INT REFERENCES contact(id) ON DELETE SET NULL,
     -- Atribut khusus staff (nullable)
-    tipe_kontrak VARCHAR(20) CHECK (tipe_kontrak IN ('internal', 'freelance')),
     keahlian VARCHAR(150),
     remember_token VARCHAR(100),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -94,7 +86,7 @@ CREATE TABLE user (
 CREATE TABLE project (
     id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     klien_id INT NOT NULL REFERENCES klien(id) ON DELETE RESTRICT,
-    dibuat_oleh INT REFERENCES user(id) ON DELETE SET NULL,
+    dibuat_oleh INT REFERENCES users(id) ON DELETE SET NULL,
     status VARCHAR(30) NOT NULL DEFAULT 'menunggu_konfirmasi' CHECK (
         status IN (
             'menunggu_konfirmasi',
@@ -145,7 +137,7 @@ CREATE TABLE project_contact (
 
 CREATE TABLE project_crew (
     project_id INT NOT NULL REFERENCES project(id) ON DELETE CASCADE,
-    user_id INT NOT NULL REFERENCES user(id) ON DELETE RESTRICT,
+    user_id INT NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
     peran VARCHAR(100) NOT NULL,
     PRIMARY KEY (project_id, user_id)
 );
@@ -204,7 +196,7 @@ CREATE TABLE kendala (
 CREATE TABLE payment (
     id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     project_id INT NOT NULL REFERENCES project(id) ON DELETE RESTRICT,
-    dicatat_oleh INT NOT NULL REFERENCES user(id) ON DELETE RESTRICT,
+    dicatat_oleh INT NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
     jumlah NUMERIC(15, 2) NOT NULL CHECK (jumlah > 0),
     metode VARCHAR(20) NOT NULL CHECK (metode IN ('qris', 'transfer', 'tunai')),
     tanggal_bayar DATE NOT NULL DEFAULT CURRENT_DATE,
@@ -219,7 +211,7 @@ CREATE TABLE project_logs (
     project_id INT NOT NULL REFERENCES project(id) ON DELETE CASCADE,
     status_lama VARCHAR(30),
     status_baru VARCHAR(30) NOT NULL,
-    diubah_oleh INT REFERENCES user(id) ON DELETE SET NULL,
+    diubah_oleh INT REFERENCES users(id) ON DELETE SET NULL,
     diubah_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -227,8 +219,8 @@ CREATE TABLE project_logs (
 -- 7. INDEXING
 -- =========================================================================
 
-CREATE INDEX idx_user_unit_id ON user(unit_id) WHERE unit_id IS NOT NULL;
-CREATE INDEX idx_user_contact_id ON user(contact_id) WHERE contact_id IS NOT NULL;
+CREATE INDEX idx_user_unit_id ON users(unit_id) WHERE unit_id IS NOT NULL;
+CREATE INDEX idx_user_contact_id ON users(contact_id) WHERE contact_id IS NOT NULL;
 
 CREATE INDEX idx_jenis_layanan_unit_id ON jenis_layanan(unit_id);
 CREATE INDEX idx_paket_jenis_layanan_id ON paket(jenis_layanan_id);
