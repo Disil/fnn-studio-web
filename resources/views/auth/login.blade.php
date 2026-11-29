@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login — FNN Studio DBMS</title>
+    <title>Login — FNN Studio</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="flex min-h-full items-center justify-center px-4 py-12 antialiased">
@@ -12,7 +12,7 @@
             <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-600 text-lg font-bold text-white shadow-md">
                 FN
             </div>
-            <h1 class="mt-4 text-2xl font-bold tracking-tight text-slate-900">FNN Studio DBMS</h1>
+            <h1 class="mt-4 text-2xl font-bold tracking-tight text-slate-900">FNN Studio</h1>
             <p class="mt-1 text-sm text-slate-600">Raya Kreatif Studio &amp; Innovation — Internal Portal</p>
         </div>
 

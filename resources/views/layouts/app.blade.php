@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', $title ?? 'Dashboard') — FNN Studio DBMS</title>
+    <title>@yield('title', $title ?? 'Dashboard') — FNN Studio</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
@@ -38,7 +38,7 @@
                 </div>
                 <div>
                     <div class="text-sm font-bold tracking-wide text-white">FNN Studio</div>
-                    <div class="text-[11px] text-slate-400">Raya Kreatif DBMS</div>
+                    <div class="text-[11px] text-slate-400">Portal Internal</div>
                 </div>
             </a>
             <button

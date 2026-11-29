@@ -7,13 +7,14 @@ use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
-    /**
-     * A basic test example.
-     */
-    public function test_the_application_redirects_guest_to_login(): void
+    public function test_home_page_is_public_and_links_to_login_and_booking(): void
     {
         $response = $this->get('/');
 
-        $response->assertRedirect(route('login'));
+        $response->assertOk();
+        $response->assertViewIs('landing');
+        $response->assertSee('FNN Studio');
+        $response->assertSee(route('login'), false);
+        $response->assertSee(route('order.create'), false);
     }
 }

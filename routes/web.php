@@ -13,10 +13,8 @@ use App\Livewire\Users\UsersIndex;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return auth()->check()
-        ? redirect()->route('dashboard')
-        : redirect()->route('login');
-});
+    return view('landing');
+})->name('home');
 
 // Public Client Order Wizard (tanpa login)
 Route::get('/order', ClientOrderWizard::class)->name('order.create');

@@ -1,4 +1,15 @@
-# Implementation Plan — FNN Studio Project & Booking DBMS
+# Implementation Plan — FNN Studio
+
+---
+
+## Landing Page Publik
+
+- `GET /` menampilkan landing page FNN Studio untuk seluruh pengunjung.
+- Landing page memperkenalkan Raya Kreatif Studio dan Raya Kreatif Innovation.
+- Landing page menampilkan ringkasan portofolio dan layanan.
+- Aksi utama mengarah ke `/order` untuk booking.
+- Portal owner/staff mengarah ke `/login` tanpa membuat registration publik.
+- Pengujian endpoint memastikan `/` dapat diakses, tidak melakukan redirect ke login, dan menyertakan tautan booking serta login.
 
 **Stack:** Laravel 13 + Livewire + Tailwind CSS + PostgreSQL 18
 **Single Source of Truth:** `@schema.sql` & `@instructions.md`

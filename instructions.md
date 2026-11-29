@@ -1,7 +1,7 @@
 # Project Instructions & Architecture Rules
 
 ## 1. Project Overview & Tech Stack
-- **Domain:** FNN Studio Project & Booking DBMS (Raya Kreatif Studio & Raya Kreatif Innovation — Ciracas, Jakarta Timur).
+- **Domain:** FNN Studio (Raya Kreatif Studio & Raya Kreatif Innovation — Ciracas, Jakarta Timur).
 - **Backend & Frontend:** Laravel 13 + Livewire (sesuai rekomendasi starter kit Laravel).
 - **Database:** PostgreSQL 18 (Single Source of Truth: `@schema.sql`).
 - **Local Environment:** Arch Linux.

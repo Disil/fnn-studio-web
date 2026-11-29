@@ -1,4 +1,4 @@
-# FNN Studio Website
+# FNN Studio
 
 Sistem web manajemen projek berbasis Laravel untuk mengelola klien, kontak, paket layanan, projek, PO, kru/freelancer, deliverable, revisi, kendala, dan pembayaran pada FNN Studio.
 
