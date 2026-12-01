@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# One-time provisioning for a fresh Oracle Cloud Ubuntu 24.04 (Ampere ARM) instance.
+# One-time provisioning for a fresh Oracle Cloud Ubuntu 26.04 (Ampere ARM) instance.
 # Run it ON THE SERVER as the default "ubuntu" user:
 #
 #   scp .github/scripts/setup-oracle-server.sh ubuntu@<SERVER_IP>:~
@@ -11,7 +11,7 @@ set -euo pipefail
 
 DOMAIN="${DOMAIN:?Set DOMAIN, e.g. DOMAIN=example.com bash setup-oracle-server.sh}"
 PHP_VERSION="8.5"
-DEPLOY_USER="deploy"
+DEPLOY_USER="fnn_studio"
 APP_PATH="/var/www/fnn-studio"
 DB_NAME="fnn_studio"
 DB_USER="fnn_studio"
