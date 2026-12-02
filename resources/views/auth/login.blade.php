@@ -14,7 +14,7 @@
                 FN
             </div>
             <h1 class="mt-4 text-2xl font-bold tracking-tight text-ink">FNN Studio</h1>
-            <p class="mt-1 text-sm text-ink-muted">Raya Kreatif Studio &amp; Innovation — Internal Portal</p>
+            <p class="mt-1 text-sm text-ink-muted">Portal Administratif</p>
         </div>
 
         <div class="rounded-2xl border border-ink/10 bg-white p-8 shadow-sm">
@@ -76,7 +76,11 @@
         </div>
 
         <p class="mt-6 text-center text-xs text-ink-muted">
-            Akses khusus internal (Owner, Staff, Freelance).
+            <a href="{{ route('home') }}"
+               class="text-ink hover:text-ink/80 underline"
+            >
+                Kembali ke Beranda
+            </a>
         </p>
     </div>
 </body>

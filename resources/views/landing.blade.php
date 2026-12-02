@@ -17,19 +17,16 @@
                 </div>
                 <div>
                     <div class="text-sm font-bold text-ink">FNN Studio</div>
-                    <div class="text-[10px] uppercase tracking-[0.22em] text-ink-muted">Raya Kreatif</div>
+                    <div class="text-[10px] uppercase tracking-[0.22em] text-ink-muted">Raya Kreatif Innovation</div>
                 </div>
             </a>
 
             <nav class="flex items-center gap-2 sm:gap-3" aria-label="Navigasi utama">
-                <a href="#portofolio" class="hidden rounded-md px-3 py-2 text-sm font-medium text-ink-muted transition hover:text-brand md:block">
-                    Portofolio
-                </a>
                 <a href="{{ route('login') }}" class="rounded-md border border-brand/30 px-3.5 py-2.5 text-xs font-semibold text-brand transition hover:border-brand hover:bg-surface sm:text-sm">
-                    Login Owner / Staff
+                    Login Staff
                 </a>
                 <a href="{{ route('order.create') }}" class="rounded-md bg-brand px-3.5 py-2.5 text-xs font-semibold text-white transition hover:bg-brand-dark sm:text-sm">
-                    Booking
+                    Mulai Booking
                 </a>
             </nav>
         </div>
@@ -41,14 +38,14 @@
                 <div>
                     <p class="mb-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.32em] text-accent">
                         <span class="h-px w-8 bg-accent"></span>
-                        Raya Creative Inovation
+                        Raya Creative Innovation
                     </p>
                     <h1 class="max-w-4xl text-5xl font-semibold leading-[0.98] tracking-tight text-brand sm:text-7xl lg:text-8xl">
                         Membuat momen
                         <span class="text-ink-muted">jadi karya.</span>
                     </h1>
                     <p class="mt-8 max-w-xl text-base leading-7 text-ink-muted sm:text-lg">
-                        Raya Creative Inovation is a private company engaged in the fields of Multimedia, Visual Communication, and Information Technology
+                        Raya Creative Innovation is a private company engaged in the fields of Multimedia, Visual Communication, and Information Technology
                     </p>
                     <div class="mt-9 flex flex-wrap gap-3">
                         <a href="{{ route('order.create') }}" class="rounded-md bg-accent px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-accent-dark">
@@ -170,7 +167,7 @@
                 <div class="flex flex-col gap-6 rounded-lg bg-brand p-7 sm:flex-row sm:items-center sm:justify-between sm:p-10">
                     <div>
                         <p class="text-xs font-semibold uppercase tracking-[0.24em] text-highlight">Siap memulai?</p>
-                        <h2 class="mt-2 text-2xl font-semibold text-white sm:text-3xl">Diskusikan kebutuhan produksi Anda.</h2>
+                        <h2 class="mt-2 text-2xl font-semibold text-white sm:text-3xl">Mari kita diskusikan kebutuhan anda.</h2>
                     </div>
                     <a href="{{ route('order.create') }}" class="shrink-0 rounded-md bg-highlight px-5 py-3 text-sm font-semibold text-ink transition hover:bg-white">
                         Buat Booking

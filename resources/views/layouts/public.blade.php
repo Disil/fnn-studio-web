@@ -19,16 +19,16 @@
                 </div>
                 <div>
                     <div class="text-sm font-bold text-ink">FNN Studio</div>
-                    <div class="text-[11px] text-ink-muted">Raya Kreatif Studio &amp; Innovation</div>
+                    <div class="text-[11px] text-ink-muted">Raya Creative Innovation</div>
                 </div>
             </a>
 
             <nav class="flex items-center gap-2 sm:gap-3">
                 <a href="{{ route('login') }}" class="hidden rounded-lg px-3 py-2 text-xs font-semibold text-ink-muted transition hover:bg-canvas/60 hover:text-brand sm:block">
-                    Login Owner / Staff
+                    Login Staff
                 </a>
                 <a href="{{ route('order.create') }}" class="rounded-lg bg-brand px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-brand-dark">
-                    Booking
+                    Mulai Booking
                 </a>
             </nav>
         </div>

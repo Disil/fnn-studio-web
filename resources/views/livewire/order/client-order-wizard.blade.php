@@ -47,7 +47,6 @@
         {{-- Stepper Header --}}
         <div>
             <h1 class="text-2xl font-bold text-ink">Form Pemesanan Layanan</h1>
-            <p class="mt-1 text-sm text-ink-muted">Lengkapi 4 langkah berikut untuk menjadwalkan sesi studio atau memesan produksi multimedia.</p>
 
             <div class="mt-6 grid grid-cols-4 gap-2 sm:gap-4">
                 @foreach ([1 => 'Pilih Layanan', 2 => 'Detail Layanan', 3 => 'Data Klien', 4 => 'Konfirmasi'] as $num => $label)
