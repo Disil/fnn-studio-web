@@ -62,15 +62,7 @@
 
                 <div class="grid grid-cols-2 gap-3">
                     <div class="col-span-2 rounded-lg bg-surface p-3">
-                        <div class="relative flex aspect-[16/9] items-end overflow-hidden rounded-md bg-brand">
-                            <div class="absolute right-6 top-6 h-20 w-20 rounded-full border-2 border-white/25"></div>
-                            <div class="absolute right-12 top-12 h-8 w-8 rounded-full bg-highlight"></div>
-                            <div class="absolute inset-x-0 bottom-0 h-1/3 bg-brand-dark"></div>
-                            <div class="relative p-5">
-                                <div class="h-2 w-16 rounded-full bg-highlight"></div>
-                                <div class="mt-3 h-2 w-28 rounded-full bg-white/40"></div>
-                            </div>
-                        </div>
+                        <img src="{{ asset('animation.jpg') }}" alt="Animation" class="w-full h-full object-cover">
                     </div>
                     <div class="rounded-lg bg-surface p-5">
                         <div class="text-3xl font-semibold text-brand">2</div>
