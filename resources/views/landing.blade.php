@@ -41,14 +41,14 @@
                 <div>
                     <p class="mb-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.32em] text-accent">
                         <span class="h-px w-8 bg-accent"></span>
-                        Studio &amp; Creative Innovation
+                        Raya Creative Inovation
                     </p>
                     <h1 class="max-w-4xl text-5xl font-semibold leading-[0.98] tracking-tight text-brand sm:text-7xl lg:text-8xl">
                         Membuat momen
                         <span class="text-ink-muted">jadi karya.</span>
                     </h1>
                     <p class="mt-8 max-w-xl text-base leading-7 text-ink-muted sm:text-lg">
-                        FNN Studio adalah mitra kreatif untuk fotografi, video, animasi, dan konten visual. Dari ide awal hingga hasil akhir, setiap detail kami arahkan untuk membangun cerita yang kuat dan autentik.
+                        Raya Creative Inovation is a private company engaged in the fields of Multimedia, Visual Communication, and Information Technology
                     </p>
                     <div class="mt-9 flex flex-wrap gap-3">
                         <a href="{{ route('order.create') }}" class="rounded-md bg-accent px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-accent-dark">

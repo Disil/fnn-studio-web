@@ -7,7 +7,7 @@
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="flex min-h-full items-center justify-center px-4 py-12 antialiased">
+<body class="flex min-h-full items-center justify-center px-4 py-12 antialiased">`
     <div class="w-full max-w-md">
         <div class="mb-8 text-center">
             <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-brand text-lg font-bold text-white ">
