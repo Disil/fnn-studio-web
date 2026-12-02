@@ -5,6 +5,10 @@
 
 @theme {
     --font-sans: 'IBM Plex Sans', sans-serif;
+    --text-sm: 0.9375rem;
+    --text-base: 1.525rem;
+    --text-xs: 0.9125rem;
+    --text-lg: 1.325rem;
 
     --color-canvas: #E0E0E2;
     --color-surface: #F5F5F7;
@@ -14,6 +18,6 @@
     --color-accent-dark: #5A1312;
     --color-highlight: #FA9F42;
     --color-success: #0B6E4F;
-    --color-ink: #1A1D24;
-    --color-ink-muted: #525866;
+    --color-ink: #121419;
+    --color-ink-muted: #404450;
 }

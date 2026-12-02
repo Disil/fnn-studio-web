@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" class="h-full bg-slate-50">
+<html lang="id" class="h-full bg-canvas">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,7 +10,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
 </head>
-<body class="h-full antialiased text-slate-800" x-data="{ sidebarOpen: false, profileOpen: false }">
+<body class="h-full font-sans antialiased text-ink" x-data="{ sidebarOpen: false, profileOpen: false }">
 
     {{-- Mobile Sidebar Backdrop --}}
     <div
@@ -22,30 +22,30 @@
         x-transition:leave-start="opacity-100"
         x-transition:leave-end="opacity-0"
         @click="sidebarOpen = false"
-        class="fixed inset-0 z-40 bg-slate-900/60 lg:hidden"
+        class="fixed inset-0 z-40 bg-brand/60 lg:hidden"
         style="display: none;"
     ></div>
 
     {{-- Sidebar --}}
     <aside
         :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
-        class="fixed inset-y-0 left-0 z-50 flex w-64 flex-col bg-slate-900 text-slate-100 transition-transform duration-200 ease-in-out lg:translate-x-0"
+        class="fixed inset-y-0 left-0 z-50 flex w-64 flex-col bg-brand text-white transition-transform duration-200 ease-in-out lg:translate-x-0"
     >
         {{-- Brand --}}
-        <div class="flex h-16 shrink-0 items-center justify-between border-b border-slate-800 px-5">
+        <div class="flex h-16 shrink-0 items-center justify-between border-b border-white/10 px-5">
             <a href="{{ route('dashboard') }}" class="flex items-center gap-3">
-                <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 font-bold text-white shadow-sm">
+                <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-white font-bold text-brand">
                     FN
                 </div>
                 <div>
                     <div class="text-sm font-bold tracking-wide text-white">FNN Studio</div>
-                    <div class="text-[11px] text-slate-400">Portal Internal</div>
+                    <div class="text-[11px] text-white/60">Portal Internal</div>
                 </div>
             </a>
             <button
                 type="button"
                 @click="sidebarOpen = false"
-                class="rounded-md p-1 text-slate-400 hover:bg-slate-800 hover:text-white lg:hidden"
+                class="rounded-md p-1 text-white/60 hover:bg-white/10 hover:text-white lg:hidden"
                 aria-label="Tutup menu"
             >
                 <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
@@ -58,12 +58,12 @@
         @php
             $user = auth()->user();
             $navClass = fn (string $pattern) => request()->routeIs($pattern)
-                ? 'bg-indigo-600 text-white shadow-sm'
-                : 'text-slate-300 hover:bg-slate-800 hover:text-white';
+                ? 'bg-white/10 text-white shadow-[inset_3px_0_0_0_var(--color-highlight)]'
+                : 'text-white/75 hover:bg-white/10 hover:text-white';
         @endphp
 
         <nav class="flex-1 space-y-1 overflow-y-auto px-3 py-4">
-            <div class="px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            <div class="px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-white/45">
                 Menu Utama
             </div>
 
@@ -115,7 +115,7 @@
             @endif
 
             @if ($user->isOwner())
-                <div class="px-3 pt-4 pb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                <div class="px-3 pt-4 pb-2 text-[11px] font-semibold uppercase tracking-wider text-white/45">
                     Administrasi
                 </div>
 
@@ -129,21 +129,21 @@
         </nav>
 
         {{-- Sidebar Footer --}}
-        <div class="border-t border-slate-800 p-4">
-            <div class="text-xs text-slate-400">Ciracas, Jakarta Timur</div>
-            <div class="text-[11px] text-slate-500">Studio &amp; Innovation</div>
+        <div class="border-t border-white/10 p-4">
+            <div class="text-xs text-white/60">Ciracas, Jakarta Timur</div>
+            <div class="text-[11px] text-white/45">Studio &amp; Innovation</div>
         </div>
     </aside>
 
     {{-- Main Content Area --}}
     <div class="flex min-h-full flex-col lg:pl-64">
         {{-- Topbar --}}
-        <header class="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between border-b border-slate-200 bg-white px-4 shadow-xs sm:px-6 lg:px-8">
+        <header class="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between border-b border-ink/10 bg-white px-4 shadow-xs sm:px-6 lg:px-8">
             <div class="flex items-center gap-3">
                 <button
                     type="button"
                     @click="sidebarOpen = true"
-                    class="rounded-md p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-700 lg:hidden"
+                    class="rounded-md p-2 text-ink-muted hover:bg-canvas/60 hover:text-ink lg:hidden"
                     aria-label="Buka menu"
                 >
                     <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
@@ -152,11 +152,11 @@
                 </button>
 
                 <div>
-                    <h1 class="text-base font-semibold text-slate-900 sm:text-lg">
+                    <h1 class="text-base font-semibold text-ink sm:text-lg">
                         @yield('title', $title ?? 'Dashboard')
                     </h1>
                     @hasSection('breadcrumb')
-                        <div class="text-xs text-slate-500">@yield('breadcrumb')</div>
+                        <div class="text-xs text-ink-muted">@yield('breadcrumb')</div>
                     @endif
                 </div>
             </div>
@@ -165,10 +165,10 @@
             <div class="flex items-center gap-3">
                 @php
                     $roleBadge = match ($user->role) {
-                        'owner' => 'bg-indigo-100 text-indigo-700 ring-indigo-600/20',
-                        'staff' => 'bg-sky-100 text-sky-700 ring-sky-600/20',
-                        'freelance' => 'bg-emerald-100 text-emerald-700 ring-emerald-600/20',
-                        default => 'bg-slate-100 text-slate-700 ring-slate-600/20',
+                        'owner' => 'bg-brand/15 text-brand ring-brand/20',
+                        'staff' => 'bg-brand/10 text-brand ring-brand/20',
+                        'freelance' => 'bg-success/10 text-success ring-success/20',
+                        default => 'bg-ink/5 text-ink-muted ring-ink/15',
                     };
                 @endphp
                 <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold uppercase ring-1 ring-inset {{ $roleBadge }}">
@@ -180,13 +180,13 @@
                         type="button"
                         @click="profileOpen = !profileOpen"
                         @click.outside="profileOpen = false"
-                        class="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100"
+                        class="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-medium text-ink hover:bg-canvas/60"
                     >
-                        <div class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-800 text-xs font-semibold text-white">
+                        <div class="flex h-8 w-8 items-center justify-center rounded-full bg-brand text-xs font-semibold text-white">
                             {{ strtoupper(substr($user->nama, 0, 2)) }}
                         </div>
                         <span class="hidden sm:block">{{ $user->nama }}</span>
-                        <svg class="h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <svg class="h-4 w-4 text-ink-muted/70" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
                         </svg>
                     </button>
@@ -194,14 +194,14 @@
                     <div
                         x-show="profileOpen"
                         x-transition
-                        class="absolute right-0 mt-2 w-56 origin-top-right rounded-xl border border-slate-200 bg-white py-2 shadow-lg"
+                        class="absolute right-0 mt-2 w-56 origin-top-right rounded-xl border border-ink/10 bg-white py-2 shadow-lg"
                         style="display: none;"
                     >
-                        <div class="border-b border-slate-100 px-4 py-2">
-                            <div class="text-sm font-semibold text-slate-900">{{ $user->nama }}</div>
-                            <div class="truncate text-xs text-slate-500">{{ $user->email }}</div>
+                        <div class="border-b border-ink/5 px-4 py-2">
+                            <div class="text-sm font-semibold text-ink">{{ $user->nama }}</div>
+                            <div class="truncate text-xs text-ink-muted">{{ $user->email }}</div>
                             @if ($user->keahlian)
-                                <div class="mt-0.5 truncate text-[11px] text-slate-400">{{ $user->keahlian }}</div>
+                                <div class="mt-0.5 truncate text-[11px] text-ink-muted/70">{{ $user->keahlian }}</div>
                             @endif
                         </div>
 
@@ -209,7 +209,7 @@
                             @csrf
                             <button
                                 type="submit"
-                                class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium text-rose-600 hover:bg-rose-50"
+                                class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium text-accent hover:bg-accent/5"
                             >
                                 <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9" />
@@ -225,13 +225,13 @@
         {{-- Page Body --}}
         <main class="flex-1 p-4 sm:p-6 lg:p-8">
             @if (session('success'))
-                <div class="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+                <div class="mb-4 rounded-lg border border-success/20 bg-success/5 px-4 py-3 text-sm text-success">
                     {{ session('success') }}
                 </div>
             @endif
 
             @if (session('error'))
-                <div class="mb-4 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+                <div class="mb-4 rounded-lg border border-accent/20 bg-accent/5 px-4 py-3 text-sm text-accent">
                     {{ session('error') }}
                 </div>
             @endif
