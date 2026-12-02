@@ -8,7 +8,7 @@
             <p class="mt-0.5 text-sm text-ink-muted">
                 {{ $isFreelance
                     ? 'Daftar proyek yang ditugaskan kepada Anda.'
-                    : 'Pantau seluruh proyek Studio & Innovation, penugasan kru, jadwal, revisi, dan pembayaran.' }}
+                    : 'Pantau seluruh penugasan kru, jadwal, revisi, dan pembayaran.' }}
             </p>
         </div>
         @if (!$isFreelance)

@@ -3,7 +3,7 @@
     <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
             <h2 class="text-xl font-bold text-ink">Master Katalog Layanan</h2>
-            <p class="mt-0.5 text-sm text-ink-muted">Kelola unit bisnis, jenis layanan, dan paket harga studio &amp; innovation.</p>
+            <p class="mt-0.5 text-sm text-ink-muted">Kelola unit bisnis, jenis layanan, dan paket harga.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
             <button type="button" wire:click="openUnitModal"

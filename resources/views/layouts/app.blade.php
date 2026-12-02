@@ -130,8 +130,8 @@
 
         {{-- Sidebar Footer --}}
         <div class="border-t border-white/10 p-4">
-            <div class="text-xs text-white/60">Ciracas, Jakarta Timur</div>
-            <div class="text-[11px] text-white/45">Studio &amp; Innovation</div>
+            <div class="text-xs text-white/60">Projek Basis Data</div>
+            <div class="text-[11px] text-white/45"><a href="https://github.com/Disil/fnn-studio-web">Github</a></div>
         </div>
     </aside>
 

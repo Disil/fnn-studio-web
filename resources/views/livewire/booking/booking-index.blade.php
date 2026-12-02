@@ -1,9 +1,4 @@
 <div class="space-y-6">
-    <div>
-        <h2 class="text-xl font-bold text-ink">Jadwal Booking Studio</h2>
-        <p class="mt-0.5 text-sm text-ink-muted">Daftar seluruh jadwal sesi fotografi Raya Kreatif Studio.</p>
-    </div>
-
     {{-- Filters --}}
     <div class="grid grid-cols-1 gap-4 rounded-xl border border-ink/10 bg-white p-4 shadow-xs md:grid-cols-12">
         <div class="md:col-span-8">

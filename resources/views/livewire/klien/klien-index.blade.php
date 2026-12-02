@@ -3,7 +3,7 @@
     <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
             <h2 class="text-xl font-bold text-ink">Manajemen Data Klien</h2>
-            <p class="mt-0.5 text-sm text-ink-muted">Daftar klien studio fotografi &amp; produksi multimedia.</p>
+            <p class="mt-0.5 text-sm text-ink-muted">Daftar klien dan informasi kontak.</p>
         </div>
         <button type="button" wire:click="openCreateModal"
             class="inline-flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white shadow-xs hover:bg-brand-dark">

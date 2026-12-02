@@ -2,8 +2,7 @@
     {{-- Header --}}
     <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-            <h2 class="text-xl font-bold text-ink">Manajemen Kru &amp; User</h2>
-            <p class="mt-0.5 text-sm text-ink-muted">Kelola akun staff dan freelancer, keahlian, serta status aktif.</p>
+            <h2 class="text-xl font-bold text-ink">Manajemen Staff</h2>
         </div>
         <button type="button" wire:click="openCreateModal"
             class="inline-flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white shadow-xs hover:bg-brand-dark">

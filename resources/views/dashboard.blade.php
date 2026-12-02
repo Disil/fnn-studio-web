@@ -1,36 +1,30 @@
 @extends('layouts.app')
 
 @section('title', 'Dashboard')
-@section('breadcrumb', 'Ringkasan Operasional & Analitik')
 
 @section('content')
     <div class="space-y-6">
-        {{-- KPI Cards --}}
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <div class="rounded-xl border border-ink/10 bg-white p-5 shadow-xs">
                 <div class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Proyek Aktif</div>
                 <div class="mt-2 text-3xl font-bold text-brand">{{ $kpis['proyek_aktif'] }}</div>
-                <div class="mt-1 text-xs text-ink-muted">Status In Progress &amp; Revisi</div>
             </div>
 
             <div class="rounded-xl border border-ink/10 bg-white p-5 shadow-xs">
                 <div class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Booking Minggu Ini</div>
                 <div class="mt-2 text-3xl font-bold text-brand">{{ $kpis['booking_minggu_ini'] }}</div>
-                <div class="mt-1 text-xs text-ink-muted">Sesi foto terjadwal pekan ini</div>
             </div>
 
             <div class="rounded-xl border border-ink/10 bg-white p-5 shadow-xs">
                 <div class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Total Klien</div>
                 <div class="mt-2 text-3xl font-bold text-ink">{{ $kpis['total_klien'] }}</div>
-                <div class="mt-1 text-xs text-ink-muted">Klien terdaftar di database</div>
             </div>
 
             <div class="rounded-xl border border-ink/10 bg-white p-5 shadow-xs">
-                <div class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Pendapatan Lunas (Bulan Ini)</div>
+                <div class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Pendapatan Bulan Ini</div>
                 <div class="mt-2 text-2xl font-bold text-success">
                     Rp {{ number_format($kpis['pendapatan_lunas_bulan_ini'], 0, ',', '.') }}
                 </div>
-                <div class="mt-1 text-xs text-ink-muted">Pembayaran terverifikasi lunas</div>
             </div>
         </div>
 
@@ -38,9 +32,7 @@
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
             {{-- Distribusi Status Proyek --}}
             <div class="rounded-xl border border-ink/10 bg-white p-5 shadow-xs lg:col-span-5">
-                <h3 class="text-base font-bold text-ink">Distribusi Status Proyek</h3>
-                <p class="text-xs text-ink-muted">Perbandingan unit Raya Kreatif Studio vs Innovation.</p>
-
+                <h3 class="text-base font-bold text-ink">Status Proyek</h3>
                 <div class="mt-4 space-y-5">
                     @foreach (['studio', 'innovation'] as $unitKey)
                         @php
@@ -71,8 +63,7 @@
             <div class="rounded-xl border border-ink/10 bg-white p-5 shadow-xs lg:col-span-7">
                 <div class="flex items-center justify-between">
                     <div>
-                        <h3 class="text-base font-bold text-ink">Upcoming Bookings Terdekat</h3>
-                        <p class="text-xs text-ink-muted">Jadwal sesi studio mulai hari ini ke depan.</p>
+                        <h3 class="text-base font-bold text-ink">Jadwal Sesi Terdekat</h3>
                     </div>
                     @if (auth()->user()->isOwner() || auth()->user()->isStaff())
                         <a href="{{ route('booking.index') }}" class="text-xs font-semibold text-brand hover:underline">
@@ -126,11 +117,8 @@
             </div>
         </div>
 
-        {{-- Bottom Row: 10 Aktivitas Terbaru --}}
         <div class="rounded-xl border border-ink/10 bg-white p-5 shadow-xs">
-            <h3 class="text-base font-bold text-ink">10 Aktivitas Terbaru</h3>
-            <p class="text-xs text-ink-muted">Gabungan aktivitas proyek baru, unggah revisi, dan pembayaran lunas.</p>
-
+            <h3 class="text-base font-bold text-ink">Log Aktivitas</h3>
             <div class="mt-4 overflow-x-auto">
                 <table class="min-w-full divide-y divide-ink/10 text-left text-sm">
                     <thead class="bg-surface text-xs font-semibold uppercase text-ink-muted">
