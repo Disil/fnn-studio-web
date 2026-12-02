@@ -412,7 +412,7 @@ class Phase4OperationsTest extends TestCase
             ->assertOk()
             ->assertSee('Proyek Aktif')
             ->assertSee('Booking Minggu Ini')
-            ->assertSee('Pendapatan Lunas (Bulan Ini)')
+            ->assertSee('Pendapatan Bulan Ini')
             ->assertSee('PRJ-STD-501')
             ->assertSee('INV-DASH-001');
     }

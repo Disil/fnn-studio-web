@@ -18,6 +18,7 @@ jobs:
   test:
     name: Run tests
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     services:
       postgres:
@@ -25,7 +26,8 @@ jobs:
         env:
           POSTGRES_USER: postgres
           POSTGRES_HOST_AUTH_METHOD: trust
-          POSTGRES_DB: fnn_studio
+          # Must match DB_DATABASE in phpunit.xml.
+          POSTGRES_DB: fnn_studio_test
         ports:
           - 5432:5432
         options: >-
@@ -69,6 +71,7 @@ jobs:
     name: Build and deploy
     needs: test
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     steps:
       - name: Checkout kode
@@ -111,6 +114,10 @@ jobs:
             User ${{ secrets.SSH_USER }}
             IdentityFile ~/.ssh/id_deploy
             IdentitiesOnly yes
+            BatchMode yes
+            ConnectTimeout 15
+            ServerAliveInterval 30
+            ServerAliveCountMax 4
           EOF
 
       - name: Enable maintenance mode
@@ -147,7 +154,7 @@ jobs:
           php artisan optimize
 
           # Reload PHP-FPM so OPcache picks up the new code.
-          sudo systemctl reload php${{ env.PHP_VERSION }}-fpm
+          sudo -n systemctl reload php${{ env.PHP_VERSION }}-fpm
           EOF
 
       - name: Disable maintenance mode

@@ -158,9 +158,9 @@ class DashboardService
                 'subtitle' => 'Diunggah oleh '.($rev->submitter?->nama ?? 'Kru').' untuk '.($rev->proyek?->klien?->nama ?? '-'),
                 'status' => str_replace('_', ' ', $rev->status_revisi),
                 'badge_class' => match ($rev->status_revisi) {
-                    'disetujui' => 'bg-emerald-100 text-emerald-800',
-                    'perlu_perbaikan' => 'bg-rose-100 text-rose-800',
-                    default => 'bg-amber-100 text-amber-800',
+                    'disetujui' => 'bg-success/10 text-success',
+                    'perlu_perbaikan' => 'bg-accent/10 text-accent',
+                    default => 'bg-highlight/30 text-ink',
                 },
                 'proyek_id' => $rev->proyek_id,
                 'timestamp' => $rev->created_at,
@@ -183,7 +183,7 @@ class DashboardService
                     'title' => "{$bayar->nomor_invoice} — Rp {$nominal}",
                     'subtitle' => ($bayar->proyek?->kode_proyek ?? '-').' ('.($bayar->proyek?->klien?->nama ?? '-').')',
                     'status' => 'lunas',
-                    'badge_class' => 'bg-emerald-100 text-emerald-800',
+                    'badge_class' => 'bg-success/10 text-success',
                     'proyek_id' => $bayar->proyek_id,
                     'timestamp' => $bayar->tanggal_bayar ?? $bayar->updated_at,
                 ]);
@@ -199,13 +199,13 @@ class DashboardService
     protected function projectBadgeClass(string $status): string
     {
         return match ($status) {
-            'pending' => 'bg-amber-100 text-amber-800',
-            'terjadwal' => 'bg-sky-100 text-sky-800',
-            'in_progress' => 'bg-indigo-100 text-indigo-800',
-            'revisi' => 'bg-purple-100 text-purple-800',
-            'selesai' => 'bg-emerald-100 text-emerald-800',
-            'dibatalkan' => 'bg-rose-100 text-rose-800',
-            default => 'bg-slate-100 text-slate-700',
+            'pending' => 'bg-highlight/30 text-ink',
+            'terjadwal' => 'bg-brand/10 text-brand',
+            'in_progress' => 'bg-brand text-white',
+            'revisi' => 'bg-white text-accent ring-1 ring-inset ring-accent/40',
+            'selesai' => 'bg-success/10 text-success',
+            'dibatalkan' => 'bg-accent/10 text-accent',
+            default => 'bg-ink/5 text-ink-muted',
         };
     }
 }
